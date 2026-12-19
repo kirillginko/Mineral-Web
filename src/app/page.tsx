@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Header, PaletteSwitch, SectionIndex } from "@/components/Chrome";
 import { DuoScene, MacScene, PhoneScene } from "@/components/devices/Devices";
+import Intro from "@/components/Intro";
 import WaveBackground from "@/components/WaveBackground";
 import { site } from "@/content";
 
@@ -41,6 +42,7 @@ const outline = [
 export default function Home() {
   return (
     <main id="top" className="relative">
+      <Intro />
       <Header />
 
       {/* ------------------------------------------------------------ hero */}

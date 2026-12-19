@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { palettes, player } from "@/lib/player";
-import { stationAt } from "@/content";
+import { site, stationAt } from "@/content";
 
 export const sections = [
   { id: "listen", label: "Listen", nav: true },
@@ -39,7 +39,7 @@ function useActiveSection(rootMargin: string, initial: string | null) {
 /** Black label chip, the building block of the header. */
 // No display utility here: each use sets its own (inline-flex / hidden lg:inline-flex)
 // so responsive hiding isn't overridden.
-const pill = "h-[26px] items-center rounded-[4px] px-[7px] text-[17px] font-medium leading-none tracking-[-0.01em] whitespace-nowrap";
+const pill = "h-[18px] items-center rounded-[2px] px-[4px] text-[14px] font-medium leading-none tracking-[-0.01em] whitespace-nowrap";
 
 // Live clock: "19:08:02 (PST) Friday December 18 2026"
 function formatClock(d: Date) {
@@ -72,7 +72,7 @@ function Clock() {
   const text = useSyncExternalStore(clock.subscribe, clock.get, clock.server);
   const [time, date] = text ? text.split("|") : ["\u00a0", ""];
   return (
-    <span className={`${pill} hidden gap-[0.3em] bg-ink text-white tabular-nums lg:inline-flex`} suppressHydrationWarning>
+    <span className={`${pill} hidden gap-[0.25em] bg-ink text-white tabular-nums lg:inline-flex`} suppressHydrationWarning>
       <span>{time}</span>
       {date && <span className="hidden 2xl:inline">{date}</span>}
     </span>
@@ -86,12 +86,12 @@ function NowPlaying() {
   return (
     <button
       onClick={() => player.next()}
-      className={`${pill} hidden gap-2 bg-white/75 text-ink backdrop-blur-sm xl:inline-flex`}
+      className={`${pill} hidden gap-[5px] bg-white/75 text-ink backdrop-blur-sm xl:inline-flex`}
       aria-label={`Playing ${station}. Tune to next station`}
     >
-      <span className="relative flex size-2" aria-hidden>
+      <span className="relative flex size-1.5" aria-hidden>
         <span className="absolute inset-0 animate-ping rounded-full bg-dot opacity-60" />
-        <span className="relative size-2 rounded-full bg-dot" />
+        <span className="relative size-1.5 rounded-full bg-dot" />
       </span>
       <span className="text-ink/45">Playing</span>
       <span key={i} className="np-in">
@@ -105,20 +105,20 @@ export function Header() {
   const active = useActiveSection("-45% 0px -50% 0px", null);
   const nav = sections.filter((s) => s.nav);
   return (
-    <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-2 p-2">
-      <div className="flex items-center gap-[6px]">
+    <header className="fixed inset-x-0 top-0 z-40 grid grid-cols-[1fr_auto_1fr] items-center gap-[3px] p-[6px]">
+      <div className="flex items-center gap-[3px]">
         <Link href="/" className={`${pill} inline-flex bg-ink font-display text-dot-bright`}>
           MINERAL™
         </Link>
         <Clock />
         <NowPlaying />
       </div>
-      <nav className="hidden items-center gap-[6px] md:flex">
+      <nav className="hidden items-center gap-[3px] md:flex">
         {nav.map((s) => (
           <a
             key={s.id}
             href={`/#${s.id}`}
-            className={`${pill} inline-flex w-[clamp(5rem,8.5vw,11.25rem)] transition-colors ${
+            className={`${pill} inline-flex w-[clamp(4.25rem,7.5vw,9.5rem)] transition-colors ${
               active === s.id ? "bg-[#e6e6e6] text-ink" : "bg-ink text-white hover:bg-[#2a2c31]"
             }`}
           >
@@ -126,6 +126,18 @@ export function Header() {
           </a>
         ))}
       </nav>
+      <div className="flex items-center justify-end gap-[3px]">
+        {site.social
+          .filter((l) => l.label === "Instagram")
+          .map((l) => (
+            <a key={l.label} href={l.href} className={`${pill} inline-flex bg-ink text-white hover:bg-[#2a2c31]`}>
+              {l.label}
+            </a>
+          ))}
+        <a href={`mailto:${site.supportEmail}`} className={`${pill} inline-flex bg-ink text-white hover:bg-[#2a2c31]`}>
+          Email
+        </a>
+      </div>
     </header>
   );
 }
