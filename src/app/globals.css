@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0b0d12;
+  --gutter: clamp(1.5rem, 13.6vw, 17rem);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  /* green accent for the Bitcount "dot" type: deep on light, bright on dark */
+  --color-dot: #0a7a42;
+  --color-dot-bright: #5ef09a;
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-bitcount), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: #eaf6fd;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #0b0d12;
+  color: #e9f6ff;
+}
+
+/* Bitcount's extra axes give the pixel glyphs their "mineral" character */
+.font-display {
+  font-variation-settings: "ELSH" 0, "ELXP" 0, "CRSV" 0.5;
+}
+.display-shape {
+  transition: font-variation-settings 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  font-variation-settings: "ELSH" 0, "ELXP" 0, "CRSV" 0.5, "wght" 400;
+}
+.display-shape:hover {
+  font-variation-settings: "ELSH" 100, "ELXP" 60, "CRSV" 1, "wght" 600;
+}
+
+/* Now-playing swap */
+.np-in {
+  animation: np-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes np-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(3px);
+  }
+}
+
+/* Hero line reveal */
+.reveal > * {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: reveal 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.reveal > *:nth-child(2) { animation-delay: 0.12s; }
+.reveal > *:nth-child(3) { animation-delay: 0.24s; }
+.reveal > *:nth-child(4) { animation-delay: 0.36s; }
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal > *, .np-in { animation: none; opacity: 1; transform: none; }
 }
