@@ -32,11 +32,11 @@ export const site = {
   name: "Mineral",
   appStoreUrl: "#",
   macAppStoreUrl: "#",
-  // Placeholders: replace with your real support address and profiles.
+  // Placeholders: replace the store links and profiles with your own.
   // supportEmail is also the contact address on the privacy policy page.
-  supportEmail: "support@example.com",
-  // CONFIRM: the "Last updated" date shown on /privacy.
-  privacyUpdated: "December 18, 2026",
+  supportEmail: "kirill@kirill.agency",
+  // The "Effective" date on /privacy. Change it whenever the policy changes.
+  privacyUpdated: "December 22, 2026",
   social: [
     { label: "Instagram", href: "#" },
     { label: "X", href: "#" },
