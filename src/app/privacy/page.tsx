@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { Header } from "@/components/Chrome";
+import { Block } from "@/components/Legal";
 import { site } from "@/content";
 
 export const metadata: Metadata = {
@@ -34,19 +34,6 @@ const retention = [
   ["Usage counts, with a hash of the IP address", "Our server", "Normally a few days"],
   ["Data held by stations, players and databases", "Those companies", "Set by their own policies"],
 ];
-
-const prose =
-  "max-w-[40rem] space-y-4 text-[17px] leading-relaxed [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-ink/60 " +
-  "[&_h3]:pt-3 [&_h3]:font-medium [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_strong]:font-medium";
-
-function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <section id={id} className="grid scroll-mt-16 gap-3 border-t border-ink/15 py-8 md:grid-cols-[14rem_1fr] md:gap-10">
-      <h2 className="font-mono text-[13px] text-ink/70">{title}</h2>
-      <div className={prose}>{children}</div>
-    </section>
-  );
-}
 
 function Retention() {
   return (
@@ -217,6 +204,9 @@ export default function PrivacyPage() {
         <div className="mt-8 flex justify-between border-t border-ink/15 pt-6 font-mono text-[13px]">
           <Link href="/" className="hover:text-ink/60">
             ← Back to {site.name}
+          </Link>
+          <Link href="/terms" className="hover:text-ink/60">
+            Terms
           </Link>
           <span className="text-ink/70">©2026 {site.name}</span>
         </div>

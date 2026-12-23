@@ -38,6 +38,8 @@ export const site = {
   supportEmail: "kirill@kirill.agency",
   // The "Effective" date on /privacy. Change it whenever the policy changes.
   privacyUpdated: "December 22, 2026",
+  // The "Effective" date on /terms.
+  termsUpdated: "December 22, 2026",
   social: [
     { label: "Instagram", href: "#" },
     { label: "X", href: "#" },
@@ -45,6 +47,7 @@ export const site = {
   resources: [
     { label: "FAQ", href: "#" },
     { label: "Privacy", href: "/privacy" },
+    { label: "Terms", href: "/terms" },
     { label: "Release notes", href: "#" },
   ],
 };
