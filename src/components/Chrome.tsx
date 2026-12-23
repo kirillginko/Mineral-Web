@@ -128,7 +128,7 @@ export function Header() {
       </nav>
       <div className="flex items-center justify-end gap-[3px]">
         {site.social
-          .filter((l) => l.label === "Instagram")
+          .filter((l) => l.label === "Instagram" && l.href !== "#")
           .map((l) => (
             <a key={l.label} href={l.href} className={`${pill} inline-flex bg-ink text-white hover:bg-[#2a2c31]`}>
               {l.label}

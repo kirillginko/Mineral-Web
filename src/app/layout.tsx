@@ -21,8 +21,8 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mineral — Music for iPhone and Mac",
-  description: "Mineral is a music player for iOS and macOS. Clear, quiet, built to last.",
+  title: "Mineral: independent radio for iPhone and Mac",
+  description: "Live independent radio, with every artist you hear one step from their records, labels and the shows that play them.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

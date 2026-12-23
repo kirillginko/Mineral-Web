@@ -13,8 +13,8 @@ export const stations: string[] = [
   "NTS",
   "IDA",
   "The Lot Radio",
-  "LYLRadio",
-  "Radio 8000",
+  "LYL Radio",
+  "Radio 80000",
   "Radio Panik",
   "ROVR",
   "n10.as",
@@ -32,7 +32,8 @@ export const site = {
   name: "Mineral",
   appStoreUrl: "#",
   macAppStoreUrl: "#",
-  // Placeholders: replace the store links and profiles with your own.
+  // "#" means not ready yet: the page hides those links, and shows "Coming
+  // soon" while both store links are "#".
   // supportEmail is also the contact address on the privacy policy page.
   supportEmail: "kirill@kirill.agency",
   // The "Effective" date on /privacy. Change it whenever the policy changes.

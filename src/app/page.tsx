@@ -1,9 +1,10 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Header, PaletteSwitch, SectionIndex } from "@/components/Chrome";
 import { DuoScene, MacScene, PhoneScene } from "@/components/devices/Devices";
 import Intro from "@/components/Intro";
 import WaveBackground from "@/components/WaveBackground";
-import { site } from "@/content";
+import { site, stations } from "@/content";
 
 function Section({ id, label, n, children }: { id: string; label: string; n: string; children: ReactNode }) {
   return (
@@ -18,26 +19,35 @@ function Section({ id, label, n, children }: { id: string; label: string; n: str
 }
 
 function Hint({ children }: { children: ReactNode }) {
-  return <p className="font-mono text-[12px] text-ink/50">{children}</p>;
+  return <p className="font-mono text-[12px] text-ink/70">{children}</p>;
 }
 
 const features = [
-  { t: "Lossless, untouched", d: "Bit-perfect playback up to 24-bit/192kHz for FLAC, ALAC and WAV, with gapless transitions and no resampling unless you ask for it." },
-  { t: "One library, two devices", d: "Your queue, ratings and playlists follow you between iPhone and Mac. Pick up on the desk exactly where you left off on the walk home." },
-  { t: "Crates", d: "Smart collections that sort themselves by mood, tempo, key or the last time you listened, so the right record surfaces on its own." },
-  { t: "Quiet interface", d: "Typography first, colour taken from the artwork, nothing animated that doesn't need to be. The music stays in front." },
-  { t: "Visualizer", d: "A real-time spectrum drawn from the signal itself, on the lock screen, in the menu bar or full-screen on an external display." },
-  { t: "Made for the platform", d: "Widgets, Live Activities, Shortcuts, AirPlay, media keys and the menu bar. Native Swift, no web views." },
+  { t: "Independent radio", d: `Live streams from ${stations.length} stations, with what's on now and each station's shows and archives alongside.` },
+  { t: "Dig", d: "Open any artist to see their releases, labels and collaborators, and the radio shows that have played them. One track leads to the next record." },
+  { t: "For You", d: "Artists, shows and records you may not know yet, picked from what you play and save. The choosing happens on your device." },
+  { t: "Crate", d: "Keep the artists, records and shows you want to come back to. Your crate syncs between iPhone and Mac through your own iCloud." },
+  { t: "Archives", d: "Rare sets and uploads from hand-picked channels, played in YouTube's own player." },
+  { t: "Your own music", d: "Add a folder of music on your Mac and play it alongside the radio. Tidy up track and album details without leaving the app." },
 ];
 
 const outline = [
-  ["Platforms", "iPhone (iOS 18+) · Mac (macOS 15+, Apple silicon & Intel)"],
-  ["Formats", "FLAC, ALAC, WAV, AIFF, MP3, AAC, Opus"],
-  ["Playback", "Gapless · bit-perfect · ReplayGain · 10-band EQ"],
-  ["Sync", "iCloud: library, queue, playlists, ratings"],
-  ["Privacy", "No account, no tracking. Your music never leaves your devices."],
-  ["Price", "Free to try · one purchase unlocks both apps"],
+  ["Platforms", "iPhone and iPad (iOS 18+) · Mac (macOS 15+)"],
+  ["Radio", stations.join(" · ")],
+  ["Players", "SoundCloud, Mixcloud and YouTube, each in its own embedded player"],
+  ["Your files", "FLAC, ALAC, WAV, AIFF, MP3, AAC"],
+  ["Sync", "iCloud: crate, listening history and For You"],
+  ["Privacy", "No account, no ads, no tracking"],
+  ["Music data", "Data provided by Discogs · MusicBrainz · Cover Art Archive"],
 ];
+
+const live = (href: string) => href !== "#";
+const social = site.social.filter((l) => live(l.href));
+const resources = site.resources.filter((l) => live(l.href));
+const downloads = [
+  { label: "Download for iPhone", href: site.appStoreUrl },
+  { label: "Download for Mac", href: site.macAppStoreUrl },
+].filter((d) => live(d.href));
 
 export default function Home() {
   return (
@@ -49,21 +59,21 @@ export default function Home() {
       <section id="hero" className="relative flex min-h-[100svh] flex-col px-6 md:px-[var(--gutter)]">
         <div className="grid flex-1 items-center gap-16 pt-32 md:grid-cols-2 md:pt-24">
           <h1 className="reveal text-[clamp(2.6rem,4.4vw,4.6rem)] font-normal leading-[1.03] tracking-[-0.035em]">
-            <span className="block">Designed for listening.</span>
-            <span className="block">Built to last.</span>
-            <span className="block">Clear as stone.</span>
+            <span className="block">Independent radio,</span>
+            <span className="block">and everything</span>
+            <span className="block">it leads to.</span>
           </h1>
           <div className="reveal self-end pb-24 md:self-auto md:pb-0 md:pt-56">
             <p className="font-display display-shape text-[clamp(1.2rem,1.7vw,1.6rem)] leading-[1.7] tracking-wide text-dot">
-              Every sound, cut clean.
+              Tune in live.
               <br />
-              Every record, in its place.
+              Dig into what you hear.
               <br />
-              One quiet player for iPhone and Mac.
+              Keep what you find.
             </p>
-            <p className="mt-8 max-w-[34rem] text-[clamp(0.95rem,1vw,1.05rem)] leading-snug text-ink/55">
-              Mineral is a music player for people who still own their music. It strips away everything that isn&apos;t
-              the record, so each listen feels intentional, and the library you build holds its value over time.
+            <p className="mt-8 max-w-[34rem] text-[clamp(0.95rem,1vw,1.05rem)] leading-snug text-ink/80">
+              Mineral brings {stations.length} independent radio stations together on iPhone and Mac. When something catches
+              your ear, follow the artist into their records, their labels and the shows that play them.
             </p>
           </div>
         </div>
@@ -79,21 +89,21 @@ export default function Home() {
       {/* -------------------------------------------------------- sections */}
       <div className="grid gap-x-10 px-6 lg:grid-cols-[calc(var(--gutter)-4.5rem)_1fr]">
         <SectionIndex />
-        <div>
+        <div className="min-w-0">
           <Section id="listen" label="Listen" n="01">
             <div className="grid items-center gap-10 md:grid-cols-[1.05fr_1fr]">
               <PhoneScene className="h-[min(78vh,720px)]" />
               <div className="max-w-xl">
                 <h2 className="font-display display-shape text-[clamp(2rem,3.4vw,3.2rem)] leading-[1.1] text-dot">
-                  Your library, held in the hand.
+                  The radio, held in the hand.
                 </h2>
                 <p className="mt-6 text-[17px] leading-relaxed text-ink/75">
-                  Now Playing takes its colour from the artwork and gives the rest of the screen back to the music. Big
-                  type, honest controls, a visualizer that actually listens.
+                  See what&apos;s live across every station and start listening in a tap. For You, Live, Shows and Crate
+                  are always one touch away, and the radio keeps playing when you lock your phone.
                 </p>
-                <p className="mt-4 text-[17px] leading-relaxed text-ink/55">
-                  Everything you see on the phone is live: tap the screen to skip a track, and watch the header up top
-                  follow along.
+                <p className="mt-4 text-[17px] leading-relaxed text-ink/80">
+                  Try the model: tap its screen to skip a track, and watch the header up top follow along. The screens on
+                  this page are illustrations, and the artists on them are made up.
                 </p>
                 <div className="mt-8">
                   <Hint>Drag to turn · Tap screen to skip · Double-click to spin</Hint>
@@ -110,8 +120,8 @@ export default function Home() {
               </h2>
               <div>
                 <p className="text-[17px] leading-relaxed text-ink/75">
-                  On the Mac, Mineral opens up into a proper library: albums, artists, crates and a track list you can
-                  scan in a glance. Media keys, the menu bar and AirPlay all just work.
+                  On the Mac, stations, Dig, your crate and your own music share one window. Shrink it to the mini player
+                  while you work, or use your media keys.
                 </p>
                 <div className="mt-6">
                   <Hint>Click the base to open and close the lid · Tap screen to skip</Hint>
@@ -128,7 +138,7 @@ export default function Home() {
                     {String(i + 1).padStart(2, "0")}
                   </div>
                   <h3 className="mt-6 text-[19px] font-medium tracking-tight">{f.t}</h3>
-                  <p className="mt-2 max-w-[28rem] text-[15px] leading-relaxed text-ink/60">{f.d}</p>
+                  <p className="mt-2 max-w-[28rem] text-[15px] leading-relaxed text-ink/80">{f.d}</p>
                 </div>
               ))}
             </div>
@@ -138,33 +148,34 @@ export default function Home() {
             <div className="mt-16 grid gap-12 md:grid-cols-[1.15fr_1fr] md:pl-[12%]">
               <div>
                 <p className="text-[clamp(1.35rem,1.9vw,1.85rem)] leading-[1.45] tracking-[-0.01em]">
-                  Mineral started as a simple wish: a music player that treats a library like a collection, not a feed.
-                  No algorithmic shelves, no autoplay into something you didn&apos;t choose. Just your records, played
-                  properly.
+                  The best way to find music is still someone with good taste playing it for you. Mineral starts there, with
+                  independent stations and the people who run them, and helps you follow what you hear.
                 </p>
                 <p className="mt-6 text-[clamp(1.35rem,1.9vw,1.85rem)] leading-[1.45] tracking-[-0.01em] text-ink/70">
-                  It&apos;s built slowly and deliberately, one decision at a time, so that each one still makes sense
-                  years from now.
+                  Every artist is a way in: to a record, a label, another DJ, a show you hadn&apos;t heard of.
                 </p>
               </div>
-              <div className="text-[15px] leading-relaxed text-ink/60">
+              <div className="text-[15px] leading-relaxed text-ink/80">
                 <p>
-                  Every screen is designed around a single question: does this help you listen? If it doesn&apos;t, it
-                  doesn&apos;t ship. That&apos;s why Mineral feels quiet, and why it stays fast with a library of fifty
-                  thousand tracks.
+                  Mineral plays each station&apos;s own public stream and links back to it. It&apos;s an independent app and
+                  isn&apos;t affiliated with the stations. All audio and artwork belong to their owners.
                 </p>
                 <p className="mt-4">
-                  The app is independent and funded by the people who use it. There are no ads, no data brokers and no
-                  subscription required to play the music you already own.
+                  There&apos;s no account to make, and no ads or tracking from us. Your crate and listening history stay on
+                  your devices and in your own iCloud. The{" "}
+                  <Link href="/privacy" className="underline underline-offset-4 hover:text-ink">
+                    privacy policy
+                  </Link>{" "}
+                  explains the rest.
                 </p>
                 <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-ink/15 pt-6">
                   {[
-                    ["Since", "2024"],
+                    ["Stations", String(stations.length)],
                     ["Platforms", "2"],
                     ["Trackers", "0"],
                   ].map(([k, v]) => (
                     <div key={k}>
-                      <dt className="font-mono text-[12px] text-ink/50">{k}</dt>
+                      <dt className="font-mono text-[12px] text-ink/70">{k}</dt>
                       <dd className="font-display mt-2 text-[34px] leading-none text-dot">{v}</dd>
                     </div>
                   ))}
@@ -177,7 +188,7 @@ export default function Home() {
             <dl className="mt-16 md:ml-[12%]">
               {outline.map(([k, v]) => (
                 <div key={k} className="grid gap-2 border-t border-ink/10 py-5 md:grid-cols-[14rem_1fr]">
-                  <dt className="font-mono text-[13px] text-ink/55">{k}</dt>
+                  <dt className="font-mono text-[13px] text-ink/80">{k}</dt>
                   <dd className="text-[17px]">{v}</dd>
                 </div>
               ))}
@@ -191,18 +202,16 @@ export default function Home() {
                 {site.name}
               </div>
               <div className="flex flex-wrap gap-3 pb-3">
-                <a
-                  href={site.appStoreUrl}
-                  className="rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-white transition-transform hover:-translate-y-0.5"
-                >
-                  Download for iPhone
-                </a>
-                <a
-                  href={site.macAppStoreUrl}
-                  className="rounded-full border border-ink/80 px-6 py-3 text-[15px] font-medium backdrop-blur-sm transition-transform hover:-translate-y-0.5"
-                >
-                  Download for Mac
-                </a>
+                {downloads.map((d) => (
+                  <a
+                    key={d.label}
+                    href={d.href}
+                    className="rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-white transition-transform hover:-translate-y-0.5"
+                  >
+                    {d.label}
+                  </a>
+                ))}
+                {downloads.length === 0 && <p className="text-[17px]">Coming soon to the App Store.</p>}
               </div>
             </div>
           </Section>
@@ -218,9 +227,7 @@ export default function Home() {
           <p className="mt-10 max-w-[34rem] text-[clamp(1.1rem,1.45vw,1.5rem)] leading-[1.35]">
             Questions, bugs, or a feature you&apos;d love to see?
             <br />
-            Every message is read by a person, and most
-            <br />
-            get a reply within a day.
+            Write to the person who makes Mineral.
           </p>
           <p className="font-display mt-8 text-[15px] tracking-wide text-dot-bright">
             Support · Feedback · Press · Beta testing
@@ -233,28 +240,30 @@ export default function Home() {
                 {site.supportEmail}
               </a>
             </div>
-            <div>
-              <div className="font-mono text-[13px] text-white/50">Social</div>
-              <div className="mt-3 flex items-baseline gap-4 text-[20px]">
-                {site.social.map((s, i) => (
-                  <span key={s.label} className="flex items-baseline gap-4">
-                    <a href={s.href} className="underline underline-offset-4 hover:text-white/70">
-                      {s.label}
-                    </a>
-                    {i < site.social.length - 1 && <span>,</span>}
-                  </span>
-                ))}
+            {social.length > 0 && (
+              <div>
+                <div className="font-mono text-[13px] text-white/50">Social</div>
+                <div className="mt-3 flex items-baseline gap-4 text-[20px]">
+                  {social.map((s, i) => (
+                    <span key={s.label} className="flex items-baseline gap-4">
+                      <a href={s.href} className="underline underline-offset-4 hover:text-white/70">
+                        {s.label}
+                      </a>
+                      {i < social.length - 1 && <span>,</span>}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
             <div>
               <div className="font-mono text-[13px] text-white/50">Resources</div>
               <div className="mt-3 flex items-baseline gap-4 text-[20px]">
-                {site.resources.map((s, i) => (
+                {resources.map((s, i) => (
                   <span key={s.label} className="flex items-baseline gap-4">
                     <a href={s.href} className="underline underline-offset-4 hover:text-white/70">
                       {s.label}
                     </a>
-                    {i < site.resources.length - 1 && <span>,</span>}
+                    {i < resources.length - 1 && <span>,</span>}
                   </span>
                 ))}
               </div>

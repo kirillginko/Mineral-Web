@@ -1,7 +1,7 @@
 // Canvas-2D renderers for the live device screens. These are placeholders for
 // the real Mineral UI: swap them for video/screenshots via `src/content.ts`.
 import { fmt, player, tracks, type Track } from "./player";
-import { stationAt } from "@/content";
+import { stationAt, stations } from "@/content";
 
 /** Green accent used for Bitcount text on the dark device screens. */
 const DOT = "#5ef09a";
@@ -132,11 +132,8 @@ export function drawPhone(ctx: CanvasRenderingContext2D, W: number, H: number, t
   pauseIcon(ctx, W * 0.5, cy, W * 0.085);
   skipIcon(ctx, W * 0.75, cy, W * 0.07, 1);
 
-  // visualizer
-  bars(ctx, pad, cy + W * 0.1, s, W * 0.16, 36, t, "rgba(255,255,255,0.75)", true);
-
   // up next
-  const uy = cy + W * 0.36;
+  const uy = cy + W * 0.18;
   ctx.font = `${W * 0.03}px ${f.mono}`;
   ctx.fillStyle = "rgba(255,255,255,0.45)";
   ctx.fillText("UP NEXT", pad, uy);
@@ -219,7 +216,7 @@ export function drawMac(ctx: CanvasRenderingContext2D, W: number, H: number, t: 
   ctx.font = `${12 * u}px ${f.mono}`;
   ctx.fillStyle = "rgba(255,255,255,0.4)";
   ctx.fillText("LIBRARY", wx + 26 * u, wy + 140 * u);
-  ["Recently Added", "Albums", "Artists", "Songs", "Crates"].forEach((s, i) => {
+  ["Tracks", "Albums", "Artists"].forEach((s, i) => {
     const y = wy + (172 + i * 36) * u;
     if (i === 1) {
       ctx.fillStyle = "rgba(127,182,255,0.18)";
@@ -232,16 +229,16 @@ export function drawMac(ctx: CanvasRenderingContext2D, W: number, H: number, t: 
   });
   ctx.font = `${12 * u}px ${f.mono}`;
   ctx.fillStyle = "rgba(255,255,255,0.4)";
-  ctx.fillText("PLAYLISTS", wx + 26 * u, wy + 380 * u);
-  tracks.slice(0, 5).forEach((tr, i) => {
-    const y = wy + (412 + i * 36) * u;
-    ctx.fillStyle = tr.colors[0];
+  ctx.fillText("RADIO", wx + 26 * u, wy + 308 * u);
+  stations.slice(0, 7).forEach((station, i) => {
+    const y = wy + (340 + i * 36) * u;
+    ctx.fillStyle = tracks[i % tracks.length].colors[0];
     ctx.beginPath();
     ctx.arc(wx + 34 * u, y - 6 * u, 6 * u, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "rgba(255,255,255,0.72)";
     ctx.font = `${17 * u}px ${f.sans}`;
-    ctx.fillText(tr.album, wx + 52 * u, y);
+    ctx.fillText(station, wx + 52 * u, y);
   });
 
   // main header with art
@@ -263,7 +260,7 @@ export function drawMac(ctx: CanvasRenderingContext2D, W: number, H: number, t: 
   ctx.fillText(track.album, tx, wy + 242 * u);
   ctx.font = `${20 * u}px ${f.sans}`;
   ctx.fillStyle = "rgba(255,255,255,0.75)";
-  ctx.fillText(`${track.artist}  ·  2026  ·  Lossless 24-bit/96kHz`, tx, wy + 280 * u);
+  ctx.fillText(`${track.artist}  ·  2026`, tx, wy + 280 * u);
   ctx.strokeStyle = track.colors[1];
   ctx.lineWidth = 2.5 * u;
   ctx.beginPath();
